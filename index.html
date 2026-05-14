@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Antrean Cerdas (IoT & AI)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fafaf9; color: #292524; }
+        .chart-container { position: relative; width: 100%; max-width: 900px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+        @media (max-width: 768px) { .chart-container { height: 250px; max-height: 300px; } }
+        .glass-panel { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); border: 1px solid rgba(0,0,0,0.05); }
+        .nav-active { border-bottom: 2px solid #9a3412; color: #9a3412; font-weight: 600; }
+        .hidden-view { display: none; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+
+    <!-- Chosen Palette: Warm Neutrals & Espresso (bg-stone-50, text-stone-800, accent orange-800/amber-700) -->
+    <!-- Application Structure Plan: Dashboard approach with tabbed navigation. Section 1: Methodology & Validation (conceptual flow). Section 2: Mathematical Models (theory). Section 3: Interactive Dashboard (data visualization & AI simulation toggle). This structure logically guides the user from concept to theory to empirical validation via data. -->
+    <!-- Visualization & Content Choices: 
+         - Methodology Flow: CSS Flexbox (NO SVG) to show IoT to AI to UI data flow.
+         - Math Models: HTML formatted text to explain queuing theory (M/M/c).
+         - Arrival Data: Chart.js Bar Chart -> Goal: Compare hourly traffic.
+         - Wait Time Impact: Chart.js Line Chart with Interaction (Toggle AI) -> Goal: Show impact of AI intervention on customer wait times.
+         - Validation (CSAT): Chart.js Doughnut Chart -> Goal: Inform on satisfaction metrics post-implementation. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased">
+
+    <nav class="sticky top-0 z-50 glass-panel shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-orange-800 tracking-tight">☕ SmartQueue Analytics</span>
+                </div>
+                <div class="flex space-x-8 items-center overflow-x-auto">
+                    <button onclick="switchTab('metodologi')" id="tab-metodologi" class="nav-btn nav-active text-sm text-stone-600 hover:text-orange-800 py-2 whitespace-nowrap">Metodologi & Validasi</button>
+                    <button onclick="switchTab('model')" id="tab-model" class="nav-btn text-sm text-stone-600 hover:text-orange-800 py-2 whitespace-nowrap">Model Matematis</button>
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-btn text-sm text-stone-600 hover:text-orange-800 py-2 whitespace-nowrap">Visualisasi & Simulasi</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <div id="view-metodologi" class="view-section fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-stone-800 mb-4">Desain Smart Queue Management</h1>
+                <p class="text-stone-600 text-lg leading-relaxed">
+                    Bagian ini menguraikan langkah-langkah metodologis untuk mengimplementasikan manajemen antrean cerdas di bisnis kedai kopi menggunakan sensor Internet of Things (IoT) untuk pengumpulan data real-time, dan Artificial Intelligence (AI) untuk prediksi dan alokasi sumber daya.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <div class="glass-panel p-6 rounded-2xl shadow-sm">
+                    <h2 class="text-xl font-bold text-orange-800 mb-4">Langkah Metodologis</h2>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 h-6 w-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center font-bold text-sm mr-3">1</span>
+                            <div>
+                                <strong class="block text-stone-800">Pemasangan Sensor IoT</strong>
+                                <p class="text-stone-600 text-sm mt-1">Menggunakan kamera penghitung stereoskopik (people counter) di pintu masuk dan beacon BLE di area tunggu untuk menangkap tingkat kedatangan pelanggan secara real-time.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 h-6 w-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center font-bold text-sm mr-3">2</span>
+                            <div>
+                                <strong class="block text-stone-800">Integrasi Data & Edge Computing</strong>
+                                <p class="text-stone-600 text-sm mt-1">Data mentah diproses secara lokal (Edge) untuk membersihkan noise, kemudian dikirim ke cloud terpusat melalui protokol MQTT untuk analisis lebih lanjut.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 h-6 w-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center font-bold text-sm mr-3">3</span>
+                            <div>
+                                <strong class="block text-stone-800">Pemrosesan AI & Prediksi</strong>
+                                <p class="text-stone-600 text-sm mt-1">Model Machine Learning (misal: Random Forest atau LSTM) menganalisis data historis, cuaca, dan waktu untuk memprediksi lonjakan pengunjung 30-60 menit ke depan.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="flex-shrink-0 h-6 w-6 rounded-full bg-orange-100 text-orange-800 flex items-center justify-center font-bold text-sm mr-3">4</span>
+                            <div>
+                                <strong class="block text-stone-800">Sistem Rekomendasi Dinamis</strong>
+                                <p class="text-stone-600 text-sm mt-1">Sistem secara otomatis menginstruksikan manajer toko untuk menambah jumlah barista (c) saat prediksi antrean melewati batas toleransi.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="glass-panel p-6 rounded-2xl shadow-sm">
+                    <h2 class="text-xl font-bold text-orange-800 mb-4">Mekanisme Validasi Desain</h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-stone-100 rounded-xl border border-stone-200">
+                            <h3 class="font-bold text-stone-800">1. A/B Testing (Metrik Operasional)</h3>
+                            <p class="text-stone-600 text-sm mt-1">Membagi shift menjadi kontrol (tanpa AI) dan eksperimen (dengan AI). Mengukur perbedaan rata-rata waktu tunggu pelanggan (Wq) dan persentase pesanan terlambat.</p>
+                        </div>
+                        <div class="p-4 bg-stone-100 rounded-xl border border-stone-200">
+                            <h3 class="font-bold text-stone-800">2. Evaluasi Model AI (Metrik Akurasi)</h3>
+                            <p class="text-stone-600 text-sm mt-1">Memvalidasi akurasi prediksi keramaian menggunakan metrik Root Mean Square Error (RMSE) dan Mean Absolute Percentage Error (MAPE) pada data testing.</p>
+                        </div>
+                        <div class="p-4 bg-stone-100 rounded-xl border border-stone-200">
+                            <h3 class="font-bold text-stone-800">3. Validasi Pengalaman Pelanggan</h3>
+                            <p class="text-stone-600 text-sm mt-1">Menyebarkan kuesioner singkat via QR code struk pembayaran untuk mengukur Customer Satisfaction Score (CSAT) terkait pengalaman mengantre.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl shadow-sm text-center">
+                <h2 class="text-lg font-bold text-stone-800 mb-6">Arsitektur Aliran Data (Konseptual)</h2>
+                <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                    <div class="bg-stone-800 text-stone-100 p-4 rounded-lg w-48 shadow-md">
+                        <div class="text-2xl mb-2">📷</div>
+                        <div class="font-bold text-sm">Sensor IoT</div>
+                        <div class="text-xs mt-1 text-stone-300">Penghitungan pelanggan real-time</div>
+                    </div>
+                    <div class="text-stone-400 font-bold text-xl hidden md:block">➔</div>
+                    <div class="text-stone-400 font-bold text-xl md:hidden">⬇️</div>
+                    <div class="bg-orange-800 text-orange-50 p-4 rounded-lg w-48 shadow-md border-2 border-orange-600">
+                        <div class="text-2xl mb-2">🧠</div>
+                        <div class="font-bold text-sm">AI Engine (Cloud)</div>
+                        <div class="text-xs mt-1 text-orange-200">Analisis prediktif & model antrean</div>
+                    </div>
+                    <div class="text-stone-400 font-bold text-xl hidden md:block">➔</div>
+                    <div class="text-stone-400 font-bold text-xl md:hidden">⬇️</div>
+                    <div class="bg-stone-100 text-stone-800 p-4 rounded-lg w-48 shadow-md border border-stone-300">
+                        <div class="text-2xl mb-2">📱</div>
+                        <div class="font-bold text-sm">Dashboard Staff</div>
+                        <div class="text-xs mt-1 text-stone-500">Notifikasi alokasi barista dinamis</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-model" class="view-section hidden-view fade-in">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-stone-800 mb-4">Variabel & Model Matematis</h1>
+                <p class="text-stone-600 text-lg leading-relaxed">
+                    Sistem ini mendasarkan optimasinya pada Teori Antrean (Queuing Theory) model M/M/c, yang diintegrasikan dengan variabel prediktif dari Machine Learning. Bagian ini merinci parameter yang mendasari logika aplikasi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-panel p-6 rounded-2xl shadow-sm">
+                    <h2 class="text-xl font-bold text-orange-800 mb-4">Variabel Antrean Utama</h2>
+                    <table class="min-w-full text-left text-sm text-stone-800">
+                        <thead class="bg-stone-100 border-b border-stone-200">
+                            <tr>
+                                <th class="px-4 py-3 font-semibold">Simbol</th>
+                                <th class="px-4 py-3 font-semibold">Nama Variabel</th>
+                                <th class="px-4 py-3 font-semibold">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-stone-100">
+                            <tr>
+                                <td class="px-4 py-3 font-bold text-lg text-orange-600">λ (Lambda)</td>
+                                <td class="px-4 py-3 font-medium">Tingkat Kedatangan</td>
+                                <td class="px-4 py-3 text-stone-600">Jumlah pelanggan yang tiba per satuan waktu (didapat dari IoT).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold text-lg text-orange-600">μ (Mu)</td>
+                                <td class="px-4 py-3 font-medium">Tingkat Pelayanan</td>
+                                <td class="px-4 py-3 text-stone-600">Jumlah pelanggan yang dapat dilayani oleh satu barista per satuan waktu.</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold text-lg text-orange-600">c</td>
+                                <td class="px-4 py-3 font-medium">Jumlah Server</td>
+                                <td class="px-4 py-3 text-stone-600">Jumlah barista aktif (Variabel dinamis yang dikontrol sistem).</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-bold text-lg text-orange-600">Wq</td>
+                                <td class="px-4 py-3 font-medium">Waktu Tunggu</td>
+                                <td class="px-4 py-3 text-stone-600">Ekspektasi waktu pelanggan menunggu di antrean sebelum dilayani.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="glass-panel p-6 rounded-2xl shadow-sm border-l-4 border-orange-800">
+                        <h2 class="text-lg font-bold text-stone-800 mb-2">Model Teori Antrean (M/M/c)</h2>
+                        <p class="text-sm text-stone-600 mb-4">Fungsi probabilitas dasar untuk memprediksi waktu tunggu saat sistem stabil (ρ &lt; 1, dimana ρ = λ / (c × μ)).</p>
+                        <div class="bg-stone-50 p-4 rounded-lg text-center font-mono text-stone-800 overflow-x-auto text-sm border border-stone-200">
+                            Wq = ( Lq ) / λ
+                            <br><br>
+                            *Lq (Panjang antrean) diturunkan dari probabilitas P0 (peluang sistem kosong).
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl shadow-sm border-l-4 border-amber-500">
+                        <h2 class="text-lg font-bold text-stone-800 mb-2">Model Prediksi AI (Fungsi Objektif)</h2>
+                        <p class="text-sm text-stone-600 mb-4">Sistem AI memprediksi λ di masa depan berdasarkan variabel eksternal, kemudian mencari nilai <em>c</em> optimal agar Wq tetap di bawah batas toleransi (misal &lt; 5 menit).</p>
+                        <div class="bg-stone-50 p-4 rounded-lg font-mono text-stone-800 overflow-x-auto text-sm border border-stone-200">
+                            λ_predicted(t+1) = f( History(t), Cuaca, Hari_Libur, Promo )
+                            <br><br>
+                            Minimize(c) subject to: Wq(λ_predicted, μ, c) &lt; 5 menit
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="view-dashboard" class="view-section hidden-view fade-in">
+            <div class="flex flex-col md:flex-row md:items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-stone-800 mb-2">Dashboard Simulasi & Eksplorasi</h1>
+                    <p class="text-stone-600 text-lg">Eksplorasi data operasional dummy dan lihat dampak aktivasi AI terhadap efisiensi antrean.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex items-center bg-white p-2 rounded-xl shadow-sm border border-stone-200">
+                    <span class="mr-3 text-sm font-semibold text-stone-700">Optimasi AI:</span>
+                    <button id="ai-toggle" onclick="toggleAI()" class="relative inline-flex h-6 w-11 items-center rounded-full bg-stone-300 transition-colors focus:outline-none">
+                        <span id="ai-toggle-knob" class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-1"></span>
+                    </button>
+                    <span id="ai-status-text" class="ml-3 text-sm font-bold text-stone-500 w-12">OFF</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="glass-panel p-6 rounded-2xl shadow-sm border-t-4 border-orange-500">
+                    <div class="text-sm font-semibold text-stone-500 uppercase tracking-wider mb-1">Rata-rata Kedatangan (λ)</div>
+                    <div class="text-3xl font-bold text-stone-800">42 <span class="text-lg text-stone-500 font-normal">pelanggan/jam</span></div>
+                    <div class="mt-2 text-xs text-stone-500">Puncak pada 09:00 & 18:00</div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl shadow-sm border-t-4 border-amber-600">
+                    <div class="text-sm font-semibold text-stone-500 uppercase tracking-wider mb-1">Waktu Tunggu Rata-rata</div>
+                    <div id="avg-wait-metric" class="text-3xl font-bold text-stone-800">8.5 <span class="text-lg text-stone-500 font-normal">menit</span></div>
+                    <div id="avg-wait-sub" class="mt-2 text-xs text-red-500 font-semibold">Tinggi saat jam sibuk</div>
+                </div>
+                <div class="glass-panel p-6 rounded-2xl shadow-sm border-t-4 border-stone-800">
+                    <div class="text-sm font-semibold text-stone-500 uppercase tracking-wider mb-1">Alokasi Barista (c)</div>
+                    <div id="barista-metric" class="text-3xl font-bold text-stone-800">Statis <span class="text-lg text-stone-500 font-normal">(2 staf)</span></div>
+                    <div id="barista-sub" class="mt-2 text-xs text-stone-500">Tidak responsif terhadap lonjakan</div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <div class="lg:col-span-2 glass-panel p-6 rounded-2xl shadow-sm">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-lg font-bold text-stone-800">Tingkat Kedatangan vs Waktu Tunggu Pelanggan</h2>
+                        <select id="time-filter" onchange="applyFilters()" class="bg-stone-50 border border-stone-300 text-stone-700 text-sm rounded-lg focus:ring-orange-500 focus:border-orange-500 block p-2">
+                            <option value="all">Semua Jam (08:00 - 22:00)</option>
+                            <option value="morning">Pagi (08:00 - 12:00)</option>
+                            <option value="afternoon">Siang (13:00 - 17:00)</option>
+                            <option value="evening">Malam (18:00 - 22:00)</option>
+                        </select>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="mainChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="space-y-8">
+                    <div class="glass-panel p-6 rounded-2xl shadow-sm">
+                        <h2 class="text-lg font-bold text-stone-800 mb-4">Efisiensi Barista (Utilisasi)</h2>
+                        <div class="chart-container" style="height: 200px; max-height: 250px;">
+                            <canvas id="utilizationChart"></canvas>
+                        </div>
+                        <p id="util-desc" class="text-xs text-stone-500 mt-4 text-center">Utilisasi tinggi (&gt;90%) menyebabkan antrean panjang tanpa AI.</p>
+                    </div>
+
+                    <div class="glass-panel p-6 rounded-2xl shadow-sm">
+                        <h2 class="text-lg font-bold text-stone-800 mb-4">Skor Kepuasan Pelanggan (CSAT)</h2>
+                        <div class="chart-container" style="height: 180px; max-height: 200px;">
+                            <canvas id="csatChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <script>
+        // --- Navigation Logic ---
+        function switchTab(tabId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden-view'));
+            document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('nav-active'));
+            
+            document.getElementById('view-' + tabId).classList.remove('hidden-view');
+            document.getElementById('tab-' + tabId).classList.add('nav-active');
+
+            if(tabId === 'dashboard') {
+                updateCharts();
+            }
+        }
+
+        // --- State Management ---
+        let appState = {
+            aiEnabled: false,
+            timeFilter: 'all' // all, morning, afternoon, evening
+        };
+
+        // --- Dummy Dataset ---
+        const dataHours = ['08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00', '22:00'];
+        
+        // Raw Data Arrays
+        const arrivalRate = [15, 45, 30, 25, 60, 40, 25, 20, 35, 50, 75, 55, 30, 15, 5];
+        
+        // Without AI Data
+        const waitTimeBase = [2, 8, 4, 3, 15, 6, 3, 2, 5, 9, 22, 12, 4, 2, 1]; // Minutes
+        const baristaStatis = Array(15).fill(2); // 2 baristas all day
+        const utilBase = arrivalRate.map(arr => Math.min((arr / (2 * 20)) * 100, 100)); // Assume mu=20/hr
+
+        // With AI Data
+        const waitTimeAI = [2, 3.5, 4, 3, 4.5, 3, 3, 2, 3.5, 4, 5, 4, 3, 2, 1]; // Optimized wait times
+        const baristaDinamis = [2, 3, 2, 2, 4, 3, 2, 2, 2, 3, 4, 3, 2, 1, 1]; // Dynamically predicted
+        const utilAI = arrivalRate.map((arr, i) => Math.min((arr / (baristaDinamis[i] * 20)) * 100, 100));
+
+        // --- Chart Objects ---
+        let mainChartObj = null;
+        let utilChartObj = null;
+        let csatChartObj = null;
+
+        // --- Interaction Handlers ---
+        function toggleAI() {
+            appState.aiEnabled = !appState.aiEnabled;
+            
+            const btn = document.getElementById('ai-toggle');
+            const knob = document.getElementById('ai-toggle-knob');
+            const text = document.getElementById('ai-status-text');
+            
+            if(appState.aiEnabled) {
+                btn.classList.replace('bg-stone-300', 'bg-orange-600');
+                knob.classList.replace('translate-x-1', 'translate-x-6');
+                text.innerText = 'ON';
+                text.classList.replace('text-stone-500', 'text-orange-600');
+                
+                // Update Metric Cards
+                document.getElementById('avg-wait-metric').innerHTML = '3.5 <span class="text-lg text-stone-500 font-normal">menit</span>';
+                document.getElementById('avg-wait-sub').innerText = 'Stabil di bawah target (5m)';
+                document.getElementById('avg-wait-sub').classList.replace('text-red-500', 'text-green-600');
+                
+                document.getElementById('barista-metric').innerHTML = 'Dinamis <span class="text-lg text-stone-500 font-normal">(1-4 staf)</span>';
+                document.getElementById('barista-sub').innerText = 'Sesuai prediksi volume IoT';
+                
+                document.getElementById('util-desc').innerText = 'Utilisasi diseimbangkan (70-85%) untuk mencegah kelelahan barista.';
+
+            } else {
+                btn.classList.replace('bg-orange-600', 'bg-stone-300');
+                knob.classList.replace('translate-x-6', 'translate-x-1');
+                text.innerText = 'OFF';
+                text.classList.replace('text-orange-600', 'text-stone-500');
+
+                // Revert Metric Cards
+                document.getElementById('avg-wait-metric').innerHTML = '8.5 <span class="text-lg text-stone-500 font-normal">menit</span>';
+                document.getElementById('avg-wait-sub').innerText = 'Tinggi saat jam sibuk';
+                document.getElementById('avg-wait-sub').classList.replace('text-green-600', 'text-red-500');
+                
+                document.getElementById('barista-metric').innerHTML = 'Statis <span class="text-lg text-stone-500 font-normal">(2 staf)</span>';
+                document.getElementById('barista-sub').innerText = 'Tidak responsif terhadap lonjakan';
+
+                document.getElementById('util-desc').innerText = 'Utilisasi tinggi (>90%) menyebabkan antrean panjang tanpa AI.';
+            }
+
+            updateCharts();
+        }
+
+        function applyFilters() {
+            appState.timeFilter = document.getElementById('time-filter').value;
+            updateCharts();
+        }
+
+        function getFilteredData() {
+            let startIndex = 0;
+            let endIndex = dataHours.length;
+
+            if (appState.timeFilter === 'morning') { endIndex = 5; } // 08:00 - 12:00
+            else if (appState.timeFilter === 'afternoon') { startIndex = 5; endIndex = 10; } // 13:00 - 17:00
+            else if (appState.timeFilter === 'evening') { startIndex = 10; } // 18:00 - 22:00
+
+            return {
+                labels: dataHours.slice(startIndex, endIndex),
+                arrival: arrivalRate.slice(startIndex, endIndex),
+                wait: appState.aiEnabled ? waitTimeAI.slice(startIndex, endIndex) : waitTimeBase.slice(startIndex, endIndex),
+                util: appState.aiEnabled ? utilAI.slice(startIndex, endIndex) : utilBase.slice(startIndex, endIndex),
+                barista: appState.aiEnabled ? baristaDinamis.slice(startIndex, endIndex) : baristaStatis.slice(startIndex, endIndex)
+            };
+        }
+
+        // --- Chart Initializations & Updates ---
+        function updateCharts() {
+            const data = getFilteredData();
+
+            // Main Line/Bar Chart (Arrivals vs Wait Time)
+            if (mainChartObj) mainChartObj.destroy();
+            const ctxMain = document.getElementById('mainChart').getContext('2d');
+            mainChartObj = new Chart(ctxMain, {
+                type: 'bar',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Waktu Tunggu (Menit)',
+                            data: data.wait,
+                            borderColor: '#9a3412', // orange-800
+                            backgroundColor: 'rgba(154, 52, 18, 0.1)',
+                            borderWidth: 3,
+                            tension: 0.4,
+                            fill: true,
+                            yAxisID: 'y1',
+                            pointBackgroundColor: '#fff',
+                            pointBorderColor: '#9a3412'
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Pelanggan Datang (IoT)',
+                            data: data.arrival,
+                            backgroundColor: 'rgba(214, 211, 209, 0.6)', // stone-300
+                            borderRadius: 4,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, font: { family: 'Inter' } } },
+                        tooltip: {
+                            backgroundColor: 'rgba(28, 25, 23, 0.9)',
+                            titleFont: { family: 'Inter', size: 13 },
+                            bodyFont: { family: 'Inter', size: 12 },
+                            padding: 10,
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) { label += ': '; }
+                                    if (context.parsed.y !== null) { label += context.parsed.y; }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: { grid: { display: false } },
+                        y: { 
+                            type: 'linear', display: true, position: 'left',
+                            title: { display: true, text: 'Jumlah Pelanggan', font: {size: 11} }
+                        },
+                        y1: {
+                            type: 'linear', display: true, position: 'right',
+                            grid: { drawOnChartArea: false },
+                            title: { display: true, text: 'Waktu Tunggu (Menit)', font: {size: 11} },
+                            min: 0, max: 25
+                        }
+                    }
+                }
+            });
+
+            // Utilization Chart
+            if (utilChartObj) utilChartObj.destroy();
+            const ctxUtil = document.getElementById('utilizationChart').getContext('2d');
+            utilChartObj = new Chart(ctxUtil, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: 'Utilisasi Barista (%)',
+                        data: data.util,
+                        borderColor: '#d97706', // amber-600
+                        borderWidth: 2,
+                        tension: 0.3,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { display: false },
+                        y: { min: 0, max: 120, grid: { color: '#f5f5f4' } }
+                    }
+                }
+            });
+
+            // CSAT Doughnut Chart
+            if (csatChartObj) csatChartObj.destroy();
+            const ctxCsat = document.getElementById('csatChart').getContext('2d');
+            
+            const csatData = appState.aiEnabled ? [85, 12, 3] : [45, 30, 25]; // Satisfied, Neutral, Dissatisfied
+            
+            csatChartObj = new Chart(ctxCsat, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Puas', 'Netral', 'Tidak Puas'],
+                    datasets: [{
+                        data: csatData,
+                        backgroundColor: ['#16a34a', '#d6d3d1', '#dc2626'],
+                        borderWidth: 0,
+                        cutout: '70%'
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right', labels: { boxWidth: 12, font: {size: 11} } }
+                    }
+                }
+            });
+        }
+
+        // Initialize on load
+        window.onload = function() {
+            updateCharts();
+        };
+
+    </script>
+</body>
+</html>
